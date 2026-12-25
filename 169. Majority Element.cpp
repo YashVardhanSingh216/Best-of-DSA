@@ -4,7 +4,7 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
         
-        // BOYER - MOORE ALGORITHM
+        // BOYER-MOORE ALGORITHM
 
         int n = nums.size();
 
@@ -15,21 +15,23 @@ public:
 
         for(int i=1; i<n; i++){
 
-            if(nums[i] == candidate){
-                count++;
-            }
-
-            if(nums[i] != candidate && count > 0){
-                count--;
-            }
-
-            if(nums[i] != candidate && count == 0){
+            if(count == 0){
                 candidate = nums[i];
                 count = 1;
             }
+            else if(nums[i] == candidate){
+                count++;
+            }
+            else{
+                count--;
+            }
         }
-
         // Verification (if required)
+
+        return candidate;
+
+    }
+};
 
         return candidate;
     }
