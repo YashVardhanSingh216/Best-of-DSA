@@ -4,14 +4,7 @@ class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
         int n = nums.size();
-
-        if (n == 1)
-            return {nums[0]};
-        if (n == 2 && nums[0] != nums[1])
-            return {nums[0], nums[1]};
-        if (n == 2)
-            return {nums[0]};
-
+        
         // Boyer-Moore for 2 elements
         int candidate1 = 0;
         int count1 = 0;
